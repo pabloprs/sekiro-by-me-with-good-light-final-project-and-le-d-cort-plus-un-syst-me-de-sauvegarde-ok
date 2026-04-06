@@ -1,0 +1,31 @@
+<div id="menu-main" class="overlay">
+    <h1 style="font-size: 5rem; margin: 0;">SHADOW</h1>
+    <p style="letter-spacing: 5px; color: var(--primary);">THE FINAL ASCENSION</p>
+
+    <button class="side-btn" style="width:250px; margin-top:20px;" onclick="loadGame(); showScreen('menu-map')">CONTINUE</button>
+    <button class="side-btn" style="width:250px;" onclick="newGame()">NEW GAME</button>
+    <button class="side-btn" style="width:250px;" onclick="saveGame()">SAVE</button>
+    <button class="side-btn" style="width:250px;" onclick="loadGame()">LOAD</button>
+</div>
+  const data = JSON.parse(save);
+        coins = data.coins || 300;
+        inventory = data.inventory || ['Fists'];
+        equipped = data.equipped || 'Fists';
+        unlockedStage = data.unlockedStage || 0;
+        currentAct = data.currentAct || 0;
+        updateUI();
+    }
+}
+
+function newGame() {
+    if(confirm("Nouvelle partie ?")) {
+        localStorage.removeItem('shadowSave');
+        coins = 300;
+        inventory = ['Fists'];
+        equipped = 'Fists';
+        unlockedStage = 0;
+        currentAct = 0;
+        updateUI();
+    }
+}
+saveGame();
